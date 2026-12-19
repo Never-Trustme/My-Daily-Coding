@@ -1,32 +1,24 @@
-# React + TypeScript + Vite
+# Tetris Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+基于 Vite + React + TypeScript 的现代霓虹风格网页版俄罗斯方块。
 
-Currently, two official plugins are available:
+## 快速开始
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+打开终端输出的地址（默认 <http://localhost:5173/>），点击「开始」即可游玩。
+
+## 常用命令
+
+| 命令 | 说明 |
+| --- | --- |
+| `npm run dev` | 启动开发服务器 |
+| `npm run build` | 类型检查并构建生产包到 `dist/` |
+| `npm run preview` | 本地预览生产构建 |
+| `npm test` | 运行核心逻辑单元测试（Vitest） |
+| `npm run lint` | 代码检查（oxlint） |
+
+完整操作说明、规则与项目结构见 [GUIDE.md](./GUIDE.md)。

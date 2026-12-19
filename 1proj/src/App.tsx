@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import type { CSSProperties } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react'
 import {
   BOARD_COLS,
   BOARD_ROWS,
@@ -40,6 +40,70 @@ function buildPreviewCells(next: GameState['next']): (GameState['next'] | null)[
       matrix[row][col] === 1
     return filled ? next : null
   })
+}
+
+interface TouchButtonProps {
+  label: string
+  caption: string
+  className: string
+  repeat?: boolean
+  disabled?: boolean
+  onTrigger: () => void
+}
+
+function TouchButton({
+  label,
+  caption,
+  className,
+  repeat = false,
+  disabled = false,
+  onTrigger,
+}: TouchButtonProps) {
+  const delayTimer = useRef<number | null>(null)
+  const repeatTimer = useRef<number | null>(null)
+
+  const stop = () => {
+    if (delayTimer.current !== null) {
+      window.clearTimeout(delayTimer.current)
+      delayTimer.current = null
+    }
+    if (repeatTimer.current !== null) {
+      window.clearInterval(repeatTimer.current)
+      repeatTimer.current = null
+    }
+  }
+
+  useEffect(() => stop, [])
+
+  const handlePointerDown = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    event.preventDefault()
+    if (disabled) return
+    event.currentTarget.setPointerCapture(event.pointerId)
+    onTrigger()
+    if (repeat) {
+      delayTimer.current = window.setTimeout(() => {
+        repeatTimer.current = window.setInterval(onTrigger, 85)
+      }, 200)
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      className={`touch-btn ${className}`}
+      disabled={disabled}
+      aria-label={caption}
+      onPointerDown={handlePointerDown}
+      onPointerUp={stop}
+      onPointerCancel={stop}
+      onPointerLeave={stop}
+      onLostPointerCapture={stop}
+      onContextMenu={(event) => event.preventDefault()}
+    >
+      <span className="touch-btn__label">{label}</span>
+      <span className="touch-btn__caption">{caption}</span>
+    </button>
+  )
 }
 
 function App() {
@@ -94,6 +158,7 @@ function App() {
   const visibleBoard = getVisibleBoard(game)
   const previewCells = buildPreviewCells(game.next)
   const isActive = game.status === 'playing' || game.status === 'paused'
+  const isPlaying = game.status === 'playing'
 
   return (
     <div className="app">
@@ -136,7 +201,7 @@ function App() {
                 {game.status === 'idle' && (
                   <>
                     <p className="board-overlay__title">准备好了吗？</p>
-                    <p className="board-overlay__text">点击右侧「开始」进入游戏</p>
+                    <p className="board-overlay__text">点击「开始」进入游戏</p>
                   </>
                 )}
                 {game.status === 'paused' && (
@@ -231,6 +296,47 @@ function App() {
           </section>
         </aside>
       </main>
+
+      <section className="touch-controls" aria-label="触屏操作">
+        <TouchButton
+          className="touch-btn--rotate"
+          label="↻"
+          caption="旋转"
+          disabled={!isPlaying}
+          onTrigger={() => setGame(rotateClockwise)}
+        />
+        <TouchButton
+          className="touch-btn--hard"
+          label="⤓"
+          caption="硬降"
+          disabled={!isPlaying}
+          onTrigger={() => setGame((current) => hardDrop(current))}
+        />
+        <TouchButton
+          className="touch-btn--left"
+          label="←"
+          caption="左移"
+          repeat
+          disabled={!isPlaying}
+          onTrigger={() => setGame(moveLeft)}
+        />
+        <TouchButton
+          className="touch-btn--down"
+          label="↓"
+          caption="软降"
+          repeat
+          disabled={!isPlaying}
+          onTrigger={() => setGame((current) => softDrop(current))}
+        />
+        <TouchButton
+          className="touch-btn--right"
+          label="→"
+          caption="右移"
+          repeat
+          disabled={!isPlaying}
+          onTrigger={() => setGame(moveRight)}
+        />
+      </section>
     </div>
   )
 }

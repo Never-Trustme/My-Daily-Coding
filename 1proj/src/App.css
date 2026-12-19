@@ -317,17 +317,263 @@
   box-shadow: 0 0 16px rgba(139, 92, 246, 0.25);
 }
 
-@media (max-width: 720px) {
-  .game-layout {
-    flex-direction: column;
-    align-items: center;
+.touch-controls {
+  display: none;
+}
+
+/* 手机竖屏与窄屏：紧凑双栏 + 底部触屏按键 */
+@media (max-width: 760px), (max-height: 560px) and (orientation: landscape) {
+  body {
+    overscroll-behavior: none;
   }
 
-  .side-panel {
-    width: min(320px, 62vw);
+  .app {
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 100dvh;
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .app__header {
+    gap: 2px;
+  }
+
+  .app__title {
+    font-size: 1.45rem;
+    letter-spacing: 0.26em;
+    text-indent: 0.26em;
+  }
+
+  .app__subtitle {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+  }
+
+  .game-layout {
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .board-frame {
+    padding: 8px;
+    border-radius: 14px;
   }
 
   .board {
-    width: min(320px, 82vw);
+    width: min(calc(100vw - 166px), 27dvh);
+  }
+
+  .board-overlay {
+    inset: 10px;
+    padding: 10px;
+  }
+
+  .board-overlay__title {
+    font-size: 1.1rem;
+  }
+
+  .board-overlay__text {
+    font-size: 0.7rem;
+  }
+
+  .side-panel {
+    width: 136px;
+    gap: 8px;
+  }
+
+  .panel-card {
+    padding: 10px;
+    border-radius: 14px;
+  }
+
+  .panel-card__title {
+    margin-bottom: 8px;
+    font-size: 0.68rem;
+  }
+
+  .preview-grid {
+    width: 76px;
+    gap: 1px;
+    padding: 4px;
+  }
+
+  .stats {
+    gap: 6px;
+  }
+
+  .stat {
+    padding: 6px 8px;
+    border-radius: 9px;
+  }
+
+  .stat__label {
+    font-size: 0.68rem;
+  }
+
+  .stat__value {
+    font-size: 1.05rem;
+  }
+
+  .controls {
+    gap: 6px;
+  }
+
+  .btn {
+    padding: 9px 10px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+  }
+
+  .keys-hint {
+    display: none;
+  }
+
+  .touch-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      'rotate hard hard'
+      'left down right';
+    gap: 8px;
+    width: min(100%, 420px);
+  }
+
+  .touch-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 54px;
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-strong);
+    color: var(--text);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 0.08s ease,
+      background-color 0.08s ease,
+      border-color 0.08s ease;
+  }
+
+  .touch-btn:active:not(:disabled) {
+    background: linear-gradient(
+      135deg,
+      rgba(34, 211, 238, 0.3),
+      rgba(139, 92, 246, 0.3)
+    );
+    border-color: var(--accent-cyan);
+    transform: scale(0.97);
+  }
+
+  .touch-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .touch-btn__caption {
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .touch-btn--rotate {
+    grid-area: rotate;
+  }
+
+  .touch-btn--hard {
+    grid-area: hard;
+  }
+
+  .touch-btn--left {
+    grid-area: left;
+  }
+
+  .touch-btn--down {
+    grid-area: down;
+  }
+
+  .touch-btn--right {
+    grid-area: right;
+  }
+}
+
+/* 手机横屏：棋盘、信息栏与触屏按键横向排列 */
+@media (orientation: landscape) and (max-height: 560px) {
+  .app {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 6px 10px;
+    padding-left: calc(10px + env(safe-area-inset-left));
+    padding-right: calc(10px + env(safe-area-inset-right));
+  }
+
+  .app__header {
+    display: none;
+  }
+
+  .game-layout {
+    width: auto;
+    align-items: center;
+  }
+
+  .board {
+    width: min(40dvh, 30vw);
+  }
+
+  .side-panel {
+    width: 128px;
+    gap: 6px;
+  }
+
+  .preview-grid {
+    width: 60px;
+  }
+
+  .panel-card {
+    padding: 8px;
+  }
+
+  .panel-card__title {
+    margin-bottom: 5px;
+  }
+
+  .stat {
+    padding: 4px 8px;
+  }
+
+  .stat__value {
+    font-size: 0.95rem;
+  }
+
+  .btn {
+    padding: 7px 8px;
+    font-size: 0.74rem;
+  }
+
+  .touch-controls {
+    width: 174px;
+    gap: 6px;
+  }
+
+  .touch-btn {
+    min-height: 46px;
+    border-radius: 12px;
+    font-size: 1.1rem;
   }
 }

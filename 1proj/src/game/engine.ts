@@ -223,6 +223,23 @@ function lockPiece(
   return nextState
 }
 
+export function getVisibleBoard(state: GameState): Board {
+  const visible = state.board.map((row) => [...row])
+  if (!state.active) return visible
+  const matrix = getPieceMatrix(state.active.type, state.active.rotation)
+  for (let row = 0; row < matrix.length; row += 1) {
+    for (let col = 0; col < matrix[row].length; col += 1) {
+      if (!matrix[row][col]) continue
+      const x = state.active.position.x + col
+      const y = state.active.position.y + row
+      if (y >= 0 && y < BOARD_ROWS && x >= 0 && x < BOARD_COLS) {
+        visible[y][x] = state.active.type
+      }
+    }
+  }
+  return visible
+}
+
 export function togglePause(state: GameState): GameState {
   if (state.status === 'playing') return { ...state, status: 'paused' }
   if (state.status === 'paused') return { ...state, status: 'playing' }

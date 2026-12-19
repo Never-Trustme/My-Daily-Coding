@@ -16,6 +16,8 @@ dist-ssr
 build
 *.tsbuildinfo
 
+# 离线单文件产物
+俄罗斯方块_离线单文件版.html
 # Cache & temp
 .vite
 .cache
